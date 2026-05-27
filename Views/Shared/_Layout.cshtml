@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Sarbottam Cement Portal</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Sarbottam_Cement_Managment_System.styles.css" asp-append-version="true" />
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary-gradient glass-nav shadow-sm">
+            <div class="container-fluid px-4">
+                <a class="navbar-brand d-flex align-items-center gap-2 py-1" asp-area="" asp-controller="Home" asp-action="Index">
+                    <svg viewBox="0 0 100 100" class="logo-mark" style="width: 36px; height: 36px;" aria-hidden="true">
+                        <path d="M 30,28 C 55,20 85,25 85,42 C 85,58 32,52 32,70 C 32,84 62,88 80,84" 
+                              fill="none" 
+                              stroke="currentColor" 
+                              stroke-width="15" 
+                              stroke-linecap="round" 
+                              stroke-linejoin="round"/>
+                    </svg>
+                    <div class="brand-text-wrapper">
+                        <span class="brand-primary-text">SARBOTTAM</span>
+                        <span class="brand-secondary-text">CEMENT</span>
+                    </div>
+                </a>
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-lg-inline-flex justify-content-between">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-3 fw-medium">
+                        <li class="nav-item">
+                            <a class="nav-link text-white nav-hover" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white nav-hover" asp-area="" asp-controller="Home" asp-action="About">About Company</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white nav-hover" asp-area="" asp-controller="Home" asp-action="Services">Services</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white nav-hover" asp-area="" asp-controller="Home" asp-action="Contact">Contact</a>
+                        </li>
+                        <li class="nav-item ms-lg-3">
+                            <a class="btn btn-light rounded-pill px-4 text-primary fw-bold shadow-sm btn-hover" asp-area="" asp-controller="Admin" asp-action="Dashboard">Dashboard</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    
+    <div class="flex-grow-1">
+        <main role="main" class="pb-5">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="container mt-4">
+                    <div class="alert alert-success alert-dismissible fade show shadow-sm border-0 rounded-3 d-flex align-items-center justify-content-between p-3" role="alert">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="fa-solid fa-circle-check text-success fs-5"></i>
+                            <span class="fw-medium">@TempData["SuccessMessage"]</span>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+            }
+            @if (TempData["ErrorMessage"] != null)
+            {
+                <div class="container mt-4">
+                    <div class="alert alert-danger alert-dismissible fade show shadow-sm border-0 rounded-3 d-flex align-items-center justify-content-between p-3" role="alert">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="fa-solid fa-circle-exclamation text-danger fs-5"></i>
+                            <span class="fw-medium">@TempData["ErrorMessage"]</span>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                </div>
+            }
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="bg-dark text-white pt-5 pb-4 mt-auto">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <h5 class="fw-bold mb-2 d-flex align-items-center justify-content-center justify-content-md-start gap-2">
+                        <svg viewBox="0 0 100 100" class="footer-logo-mark" style="width: 28px; height: 28px;" aria-hidden="true">
+                            <path d="M 30,28 C 55,20 85,25 85,42 C 85,58 32,52 32,70 C 32,84 62,88 80,84" 
+                                  fill="none" 
+                                  stroke="currentColor" 
+                                  stroke-width="15" 
+                                  stroke-linecap="round" 
+                                  stroke-linejoin="round"/>
+                        </svg>
+                        <span>Sarbottam Cement Limited</span>
+                    </h5>
+                    <p class="text-white-50 mb-0">Building the nation with strength and quality.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p class="mb-0 text-white-50">&copy; 2025 - Sarbottam Cement Internal Portal</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

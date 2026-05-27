@@ -1,0 +1,86 @@
+@model IEnumerable<Sarbottam_Cement_Managment_System.Models.Visitor>
+
+@{
+    ViewData["Title"] = "Visitor Management";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex align-items-center gap-3">
+            <a asp-controller="Admin" asp-action="Dashboard" class="btn btn-outline-secondary rounded-circle d-flex align-items-center justify-content-center btn-hover shadow-sm" style="width: 40px; height: 40px;" title="Back to Dashboard">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <h2 class="text-primary fw-bold mb-0"><i class="fa-solid fa-address-book me-2 text-accent"></i>Visitor Log</h2>
+        </div>
+        <a asp-action="Create" class="btn btn-primary-custom rounded-pill px-4 shadow-sm"><i class="fa-solid fa-plus me-2"></i>New Visitor</a>
+    </div>
+
+    <div class="glass-card p-4">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Visitor Name</th>
+                        <th>Contact</th>
+                        <th>Purpose</th>
+                        <th>Meeting With</th>
+                        <th>Entry Time</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model) {
+                        <tr>
+                            <td class="fw-bold">@item.Name</td>
+                            <td>@item.Phone</td>
+                            <td>@item.Purpose</td>
+                            <td>@item.MeetingWith</td>
+                            <td>@item.EntryTime.ToLocalTime().ToString("g")</td>
+                            <td>
+                                @if (item.Status == "Pending")
+                                {
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                }
+                                else if (item.Status == "Approved")
+                                {
+                                    <span class="badge bg-success">Approved</span>
+                                }
+                                else if (item.Status == "Exited")
+                                {
+                                    <span class="badge bg-secondary">Exited</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">@item.Status</span>
+                                }
+                            </td>
+                            <td>
+                                @if (item.Status == "Pending")
+                                {
+                                    <form asp-action="Approve" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@item.Id" />
+                                        <button type="submit" class="btn btn-sm btn-success rounded-pill"><i class="fa-solid fa-check"></i> Approve</button>
+                                    </form>
+                                }
+                                else if (item.Status == "Approved")
+                                {
+                                    <form asp-action="MarkExit" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@item.Id" />
+                                        <button type="submit" class="btn btn-sm btn-secondary rounded-pill"><i class="fa-solid fa-person-walking-arrow-right"></i> Mark Exit</button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center py-4 text-muted">No visitors logged today.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,50 @@
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <div class="page-header rounded-3 mb-5 position-relative overflow-hidden">
+        <div class="container position-relative z-index-1">
+            <h1 class="display-3 fw-bold text-primary mb-3 mt-4">Welcome to Sarbottam Cement</h1>
+            <p class="lead text-muted mb-4 fs-4">Building the future with unparalleled strength and quality.</p>
+            <a asp-controller="Home" asp-action="About" class="btn btn-primary-custom btn-lg rounded-pill px-5 py-3 fs-5 fw-medium btn-hover mb-4">Discover Our Legacy</a>
+        </div>
+        <!-- Decorative shapes -->
+        <div class="position-absolute top-0 start-0 w-100 h-100 overflow-hidden opacity-10" style="pointer-events: none;">
+            <i class="fa-solid fa-building text-primary position-absolute" style="font-size: 20rem; top: -50px; right: -50px; transform: rotate(-15deg);"></i>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-2">
+        <div class="col-md-4">
+            <div class="glass-card p-4 h-100">
+                <div class="text-accent mb-3">
+                    <i class="fa-solid fa-users fa-3x"></i>
+                </div>
+                <h3 class="fw-bold h4">Employee Portal</h3>
+                <p class="text-muted">Manage workforce details, attendance, and departmental structures seamlessly.</p>
+                <a asp-controller="Employee" asp-action="Index" class="btn btn-outline-primary rounded-pill mt-2">Access Portal <i class="fa-solid fa-arrow-right ms-1"></i></a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="glass-card p-4 h-100">
+                <div class="text-accent mb-3">
+                    <i class="fa-solid fa-boxes-stacked fa-3x"></i>
+                </div>
+                <h3 class="fw-bold h4">Inventory System</h3>
+                <p class="text-muted">Real-time tracking of cement stock, raw materials, and product availability.</p>
+                <a asp-controller="Inventory" asp-action="Index" class="btn btn-outline-primary rounded-pill mt-2">View Inventory <i class="fa-solid fa-arrow-right ms-1"></i></a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="glass-card p-4 h-100">
+                <div class="text-accent mb-3">
+                    <i class="fa-solid fa-address-book fa-3x"></i>
+                </div>
+                <h3 class="fw-bold h4">Visitor & Complaints</h3>
+                <p class="text-muted">Streamline visitor entry, meetings, and track customer support efficiently.</p>
+                <a asp-controller="Visitor" asp-action="Index" class="btn btn-outline-primary rounded-pill mt-2">Manage Visits <i class="fa-solid fa-arrow-right ms-1"></i></a>
+            </div>
+        </div>
+    </div>
+</div>

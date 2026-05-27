@@ -1,0 +1,65 @@
+@model IEnumerable<Sarbottam_Cement_Managment_System.Models.Product>
+
+@{
+    ViewData["Title"] = "Cement Stock Inventory";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex align-items-center gap-3">
+            <a asp-controller="Admin" asp-action="Dashboard" class="btn btn-outline-secondary rounded-circle d-flex align-items-center justify-content-center btn-hover shadow-sm" style="width: 40px; height: 40px;" title="Back to Dashboard">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <h2 class="text-primary fw-bold mb-0"><i class="fa-solid fa-boxes-stacked me-2 text-accent"></i>Cement Stock</h2>
+        </div>
+        <a asp-action="RawMaterials" class="btn btn-outline-primary rounded-pill px-4 shadow-sm"><i class="fa-solid fa-truck-loading me-2"></i>View Raw Materials</a>
+    </div>
+
+    <div class="glass-card p-4">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Product Name</th>
+                        <th>Grade</th>
+                        <th>Available Stock</th>
+                        <th>Price/Unit</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model) {
+                        <tr>
+                            <td class="fw-bold">@item.Name</td>
+                            <td><span class="badge bg-secondary">@item.Grade</span></td>
+                            <td class="fs-5 fw-medium">
+                                @item.AvailableStock bags
+                            </td>
+                            <td>NPR @item.PricePerUnit.ToString("N2")</td>
+                            <td>
+                                @if(item.AvailableStock > 500)
+                                {
+                                    <span class="badge bg-success"><i class="fa-solid fa-check-circle me-1"></i> In Stock</span>
+                                }
+                                else if (item.AvailableStock > 0)
+                                {
+                                    <span class="badge bg-warning text-dark"><i class="fa-solid fa-exclamation-triangle me-1"></i> Low Stock</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger"><i class="fa-solid fa-times-circle me-1"></i> Out of Stock</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center py-4 text-muted">No products found in inventory.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,142 @@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container-fluid px-4 py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-primary">Dashboard Overview</h2>
+        <div class="text-muted">@DateTime.Now.ToString("dddd, MMMM dd, yyyy")</div>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-xl-3 col-md-6">
+            <div class="glass-card p-4 border-start border-4 border-primary h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-muted fw-bold mb-1 text-uppercase small">Total Employees</div>
+                        <div class="fs-2 fw-bold text-dark">@ViewBag.TotalEmployees</div>
+                    </div>
+                    <div class="bg-primary-gradient text-white rounded-circle p-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                        <i class="fa-solid fa-users fa-xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="glass-card p-4 border-start border-4 border-warning h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-muted fw-bold mb-1 text-uppercase small">Open Complaints</div>
+                        <div class="fs-2 fw-bold text-dark">@ViewBag.OpenComplaints</div>
+                    </div>
+                    <div class="bg-warning text-dark rounded-circle p-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                        <i class="fa-solid fa-headset fa-xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="glass-card p-4 border-start border-4 border-success h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-muted fw-bold mb-1 text-uppercase small">Visitors Today</div>
+                        <div class="fs-2 fw-bold text-dark">@ViewBag.TotalVisitorsToday</div>
+                    </div>
+                    <div class="bg-success text-white rounded-circle p-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                        <i class="fa-solid fa-address-book fa-xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="glass-card p-4 border-start border-4 border-info h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-muted fw-bold mb-1 text-uppercase small">System Status</div>
+                        <div class="fs-4 fw-bold text-dark mt-1">Healthy <i class="fa-solid fa-check-circle text-success ms-1"></i></div>
+                    </div>
+                    <div class="bg-info text-white rounded-circle p-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                        <i class="fa-solid fa-server fa-xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="row g-4">
+        <div class="col-xl-8">
+            <div class="glass-card p-4 h-100">
+                <h4 class="fw-bold mb-4">Cement Stock Levels</h4>
+                <div style="height: 300px;">
+                    <canvas id="stockChart"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-4">
+            <div class="glass-card p-4 h-100">
+                <h4 class="fw-bold mb-4">Quick Actions</h4>
+                <div class="d-grid gap-3">
+                    <a asp-controller="Employee" asp-action="Create" class="btn btn-outline-primary text-start p-3"><i class="fa-solid fa-user-plus me-2"></i> Onboard Employee</a>
+                    <a asp-controller="Inventory" asp-action="Index" class="btn btn-outline-primary text-start p-3"><i class="fa-solid fa-boxes-stacked me-2"></i> Manage Inventory</a>
+                    <a asp-controller="Visitor" asp-action="Index" class="btn btn-outline-primary text-start p-3"><i class="fa-solid fa-address-book me-2"></i> Visitor Logs</a>
+                    <a asp-controller="Complaint" asp-action="Index" class="btn btn-outline-primary text-start p-3"><i class="fa-solid fa-headset me-2"></i> Support Tickets</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var ctx = document.getElementById('stockChart').getContext('2d');
+            var stockLabels = @Html.Raw(Json.Serialize(ViewBag.StockLabels));
+            var stockData = @Html.Raw(Json.Serialize(ViewBag.StockData));
+
+            // Default dummy data if empty
+            if(!stockLabels || stockLabels.length === 0) {
+                stockLabels = ['OPC 53 Grade', 'OPC 43 Grade', 'PPC', 'PSC'];
+                stockData = [1200, 800, 1500, 450];
+            }
+
+            var stockChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: stockLabels,
+                    datasets: [{
+                        label: 'Available Bags',
+                        data: stockData,
+                        backgroundColor: 'rgba(13, 71, 161, 0.7)',
+                        borderColor: 'rgba(13, 71, 161, 1)',
+                        borderWidth: 1,
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                borderDash: [5, 5]
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+}

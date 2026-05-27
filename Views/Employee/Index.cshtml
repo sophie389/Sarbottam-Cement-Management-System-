@@ -1,0 +1,66 @@
+@model IEnumerable<Sarbottam_Cement_Managment_System.Models.Employee>
+
+@{
+    ViewData["Title"] = "Employees";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex align-items-center gap-3">
+            <a asp-controller="Admin" asp-action="Dashboard" class="btn btn-outline-secondary rounded-circle d-flex align-items-center justify-content-center btn-hover shadow-sm" style="width: 40px; height: 40px;" title="Back to Dashboard">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <h2 class="text-primary fw-bold mb-0"><i class="fa-solid fa-users me-2 text-accent"></i>Employee Directory</h2>
+        </div>
+        <a asp-action="Create" class="btn btn-primary-custom rounded-pill px-4 shadow-sm"><i class="fa-solid fa-plus me-2"></i>Add Employee</a>
+    </div>
+
+    <div class="glass-card p-4">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Name</th>
+                        <th>Designation</th>
+                        <th>Department</th>
+                        <th>Contact</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model) {
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-primary-gradient text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                        @item.FirstName.Substring(0, 1)@item.LastName.Substring(0, 1)
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold">@item.FirstName @item.LastName</div>
+                                        <div class="text-muted small">ID: @item.Id</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge bg-secondary">@item.Designation</span></td>
+                            <td>@(item.Department?.Name ?? "N/A")</td>
+                            <td>
+                                <div><i class="fa-solid fa-envelope me-2 text-muted"></i>@item.Email</div>
+                                <div><i class="fa-solid fa-phone me-2 text-muted"></i>@item.Phone</div>
+                            </td>
+                            <td>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary rounded-pill me-1"><i class="fa-solid fa-pen-to-square"></i></a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger rounded-pill"><i class="fa-solid fa-trash"></i></a>
+                            </td>
+                        </tr>
+                    }
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center py-4 text-muted">No employees found. Add one to get started.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
